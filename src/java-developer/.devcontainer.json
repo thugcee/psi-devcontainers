@@ -46,6 +46,7 @@
   "mounts": [
     "source=pjf-dev-projects,target=/home/dev/projects,type=volume",
     "source=pjf-dev-local,target=/home/dev/.local,type=volume",
+    "source=pjf-dev-gemini,target=/home/dev/.gemini,type=volume",
     "source=pjf-dev-config,target=/home/dev/.config,type=volume",
     "source=pjf-dev-ssh,target=/home/dev/.ssh,type=volume",
     "source=nix-store,target=/nix,type=volume",
