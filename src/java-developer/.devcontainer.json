@@ -57,5 +57,5 @@
     "source=/mnt/c/Users/${localEnv:USERNAME}/.m2/settings.xml,target=/home/dev/.m2/settings.xml,type=bind,consistency=cached",
     "source=/mnt/c/Users/${localEnv:USERNAME}/.npmrc,target=/home/dev/.npmrc,type=bind,consistency=cached"
   ],
-  "postCreateCommand": "ln -sfn /home/dev/projects /home/dev/IdeaProjects && echo 'export PATH=\"$HOME/.local/state/nix/profiles/profile/bin:$PATH\"' >> /home/dev/.profile && echo 'export PATH=\"$HOME/.local/state/nix/profiles/profile/bin:$PATH\"' >> /home/dev/.bashrc"
+  "postCreateCommand": "ln -sfn /home/dev/projects /home/dev/IdeaProjects && for f in /home/dev/.profile /home/dev/.bashrc; do grep -qxF 'export PATH=\"$HOME/.local/state/nix/profiles/profile/bin:$PATH\"' \"$f\" 2>/dev/null || echo 'export PATH=\"$HOME/.local/state/nix/profiles/profile/bin:$PATH\"' >> \"$f\"; done"
 }
